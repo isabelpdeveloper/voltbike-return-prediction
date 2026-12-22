@@ -1,63 +1,67 @@
-# VoltBike | E-commerce Return Prediction
+# VoltBike | Predicción de devoluciones en comercio electrónico
 
-An academic data science and machine learning project focused on identifying bicycle orders at risk of being returned before shipment.
+Proyecto académico de ciencia de datos y aprendizaje automático centrado en identificar pedidos de bicicletas con riesgo de devolución antes de su envío.
 
-## Business problem
+## Problema de negocio
 
-VoltBike aims to reduce product returns and their associated logistics costs, estimated at €90 per return. The project explores how order information, customer browsing behaviour and sizing measurements can support early risk detection.
+VoltBike busca reducir las devoluciones de productos y sus costes logísticos asociados, estimados en 90 € por devolución.
 
-| Dataset indicator | Value |
+El proyecto explora cómo la información de los pedidos, el comportamiento de navegación de los clientes y sus medidas físicas pueden contribuir a la detección temprana del riesgo de devolución.
+
+| Indicador del conjunto de datos | Valor |
 |---|---:|
-| Orders | 2,600 |
-| Returned orders | 346 |
-| Non-returned orders | 2,254 |
-| Return rate | 13.31% |
-| Estimated logistics cost per return | €90 |
+| Pedidos | 2.600 |
+| Pedidos devueltos | 346 |
+| Pedidos no devueltos | 2.254 |
+| Tasa de devolución | 13,31 % |
+| Coste logístico estimado por devolución | 90 € |
 
-## Methodology
+## Metodología
 
-### Phase 1 — Data preparation
+### Fase 1 — Preparación de los datos
 
-- Exploratory data analysis and data quality assessment.
-- Standardisation of categorical values, missing-value treatment and correction of inconsistent prices.
-- Feature engineering, numerical encoding and removal of redundant variables.
-- Exclusion of post-shipment information to reduce target leakage.
-- Validation and export of the processed dataset.
+- Análisis exploratorio de datos (EDA) y evaluación de su calidad.
+- Estandarización de valores categóricos, tratamiento de valores ausentes y corrección de precios inconsistentes.
+- Ingeniería de características, codificación numérica y eliminación de variables redundantes.
+- Exclusión de información posterior al envío para reducir la fuga de información.
+- Validación y exportación del conjunto de datos procesado.
 
-### Phase 2 — Feature selection and predictive modelling
+### Fase 2 — Selección de variables y modelado predictivo
 
-- Integration of order and web browsing datasets using the order identifier.
-- Low-variance filtering and correlation analysis.
-- Exploratory feature ranking using ANOVA F-tests and mutual information (SelectKBest).
-- Feature standardisation and principal component analysis (PCA).
-- Stratified 80/20 train-test split with random seed 42.
-- Comparison of four class-weighted logistic regression configurations using scikit-learn pipelines.
+- Integración de los datos de pedidos y navegación web mediante el identificador del pedido.
+- Filtrado de variables de baja varianza y análisis de correlaciones.
+- Clasificación exploratoria de variables mediante pruebas F de ANOVA e información mutua (SelectKBest).
+- Estandarización de variables y análisis de componentes principales (PCA).
+- División estratificada de los datos en entrenamiento y prueba (80/20), utilizando la semilla aleatoria 42.
+- Comparación de cuatro configuraciones de regresión logística con ponderación de clases mediante pipelines de scikit-learn.
 
-## Results
+## Resultados
 
-The strongest overall configuration in the reported test-set comparison was logistic regression with standardisation and PCA retaining 95% of the variance.
+La configuración con mejores resultados globales en la comparación realizada sobre el conjunto de prueba fue la regresión logística con estandarización y PCA, conservando el 95 % de la varianza.
 
-| Metric | Result |
+| Métrica | Resultado |
 |---|---:|
-| Principal components | 34 |
-| Recall | 0.652 |
-| F1-score | 0.393 |
-| ROC-AUC | 0.759 |
+| Componentes principales | 34 |
+| Sensibilidad (Recall) | 0,652 |
+| F1-score | 0,393 |
+| ROC-AUC | 0,759 |
 
-This configuration identified 65.2% of actual returns in the test set. PCA reduced the filtered feature space from 45 variables to 34 components. The two-component configuration achieved the same recall but lower F1 and ROC-AUC scores.
+Esta configuración permitió identificar el 65,2 % de las devoluciones reales del conjunto de prueba.
 
-## Key findings
+El PCA redujo el espacio de características filtrado de 45 variables a 34 componentes. La configuración de dos componentes obtuvo la misma sensibilidad, pero valores inferiores de F1-score y ROC-AUC.
 
-- Browsing activity and sizing mismatch emerged as promising predictors in the exploratory feature rankings.
-- Standardisation substantially affected PCA because the original variables had different numerical scales.
-- The first two principal components were interpreted as browsing activity and customer physical measurements, respectively, but did not clearly separate returned and non-returned orders.
-- Predictions could support proactive sizing advice or additional product guidance before shipment.
+## Principales conclusiones
 
-## Technologies
+- La actividad de navegación y las discrepancias de talla destacaron como posibles predictores en el análisis exploratorio de variables.
+- La estandarización influyó considerablemente en el PCA debido a las diferentes escalas numéricas de las variables originales.
+- Los dos primeros componentes principales se interpretaron como actividad de navegación y medidas físicas del cliente, respectivamente, aunque no permitieron separar claramente los pedidos devueltos de los no devueltos.
+- Las predicciones podrían facilitar recomendaciones personalizadas sobre tallas o asesoramiento adicional antes del envío.
 
-Python · Jupyter Notebook · pandas · NumPy · Matplotlib · scikit-learn
+## Tecnologías utilizadas
 
-## Repository structure
+Python · Jupyter Notebook · Pandas · NumPy · Matplotlib · Scikit-learn
+
+## Estructura del repositorio
 
 ```text
 .
@@ -68,31 +72,38 @@ Python · Jupyter Notebook · pandas · NumPy · Matplotlib · scikit-learn
 └── README.md
 ```
 
-## Getting started
+## Instalación y ejecución
 
-Install the dependencies:
+Instalar las dependencias necesarias:
 
 ```bash
 python -m pip install pandas numpy matplotlib scikit-learn jupyterlab
+```
+
+Iniciar JupyterLab:
+
+```bash
 jupyter lab
 ```
 
-Run the notebooks in numerical order. The original notebooks use relative CSV paths in their working directory. Either place the required CSV files alongside the notebooks or update their paths to point to the `data/` directory.
+Ejecutar los notebooks en orden numérico.
 
-1. Run the first notebook with `voltbike_pedidos.csv`. It generates `voltbike_vista_minable.csv` and `voltbike_vista_minable_con_id.csv`.
-2. Run the second notebook with `voltbike_vista_minable_con_id.csv` and `voltbike_navegacion_web.csv`.
+Los notebooks originales utilizan rutas relativas a los archivos CSV dentro de su directorio de trabajo. Es necesario colocar los archivos correspondientes junto a los notebooks o modificar las rutas para que apunten al directorio `data/`.
 
-The original datasets are required to reproduce the analysis. Their redistribution is subject to the applicable permissions.
+1. Ejecutar el primer notebook con `voltbike_pedidos.csv`. Este genera los archivos `voltbike_vista_minable.csv` y `voltbike_vista_minable_con_id.csv`.
+2. Ejecutar el segundo notebook con `voltbike_vista_minable_con_id.csv` y `voltbike_navegacion_web.csv`.
 
-## Limitations and future work
+Los conjuntos de datos originales son necesarios para reproducir el análisis. Su redistribución está sujeta a los permisos correspondientes.
 
-- The target is imbalanced, and the reported F1-score indicates room for improvement.
-- Some preprocessing and exploratory feature selection decisions were made before the train-test split. Future versions should fit all data-dependent preprocessing and selection steps exclusively on training data.
-- Cross-validation, threshold optimisation and an analysis of false-positive intervention costs would strengthen the evaluation.
-- Further validation on independent data is required before operational deployment.
+## Limitaciones y líneas de mejora
 
-## Academic context
+- La variable objetivo presenta un desequilibrio de clases y el F1-score obtenido indica margen de mejora.
+- Algunas decisiones de preprocesamiento y selección exploratoria de variables se realizaron antes de dividir los datos. En futuras versiones, todos los procesos dependientes de los datos deberán ajustarse exclusivamente sobre el conjunto de entrenamiento.
+- La validación cruzada, la optimización del umbral de clasificación y el análisis del coste de intervención asociado a los falsos positivos permitirían mejorar la evaluación.
+- Es necesaria una validación adicional con datos independientes antes de su implantación en un entorno real.
 
-Collaborative academic project developed as part of the Artificial Intelligence and Big Data specialisation at IES Abastos, Valencia, Spain.
+## Contexto académico
 
-The notebooks are documented in Spanish. This project is an educational proof of concept, not a production-ready prediction system.
+Proyecto académico colaborativo desarrollado como parte del Curso de Especialización en Inteligencia Artificial y Big Data del IES Abastos, Valencia, España.
+
+Los notebooks están documentados en español. Este proyecto constituye una prueba de concepto educativa y no un sistema predictivo preparado para producción.
